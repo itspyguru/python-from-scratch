@@ -12,5 +12,6 @@ Projects built from an empty file in Python, one folder per [itsPyguru](https://
 | [research-agent](research-agent) | Perplexity-style deep research agent: planner + parallel researchers + fact-checking verifier + cited writer (PydanticAI), FastAPI SSE, Streamlit UI, PDF export, MCP server, Docker |
 | [voice-telecaller](voice-telecaller) | Voice AI receptionist that talks on calls: LiveKit Agents, local speech-to-text (faster-whisper) and voice (Piper), tools for slots/booking/human handoff, FastAPI + SQLite CRM, Streamlit dashboard, headless test caller |
 | [pdf-chat-short](pdf-chat-short) | Chat with any PDF in 16 lines: Streamlit + Gemini via OpenRouter + pypdf (Short) |
+| [sketch-to-site](sketch-to-site) | Sketch to website: a photo of a hand-drawn page → an animated HTML page with a vision LLM, in 24 lines (Short) |
 
 These are teaching builds, not production replacements.
