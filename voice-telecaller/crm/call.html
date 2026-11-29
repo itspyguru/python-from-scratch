@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Smile Dental · Call</title>
+<script src="https://cdn.jsdelivr.net/npm/livekit-client@2/dist/livekit-client.umd.min.js"></script>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif;
+         background: radial-gradient(900px 500px at 70% 0%, #12324a, #0b0f17 60%); color: #e6e9f2; }
+  .phone { width: 420px; background: #131a26; border: 1px solid #1f2a3c; border-radius: 28px; padding: 28px; }
+  h1 { margin: 0; font-size: 22px; } .sub { color: #8b95a9; margin: 4px 0 20px; }
+  .avatar { width: 96px; height: 96px; border-radius: 50%; margin: 10px auto; display: grid; place-items: center;
+            font-size: 44px; background: #1d3b44; transition: box-shadow .2s; }
+  .avatar.speaking { box-shadow: 0 0 0 10px #2dd4bf33, 0 0 0 22px #2dd4bf18; }
+  #state { text-align: center; color: #5eead4; height: 22px; }
+  #log { height: 300px; overflow-y: auto; margin: 16px 0; display: flex; flex-direction: column; gap: 8px; }
+  .msg { padding: 8px 12px; border-radius: 14px; max-width: 80%; line-height: 1.4; font-size: 15px; }
+  .agent { background: #1f2a3c; align-self: flex-start; } .user { background: #2dd4bf; color: #0b0f17; align-self: flex-end; }
+  button { width: 100%; padding: 14px; border: 0; border-radius: 14px; font-size: 17px; font-weight: 600; cursor: pointer; }
+  #call { background: #22c55e; color: #052e16; } #call.on { background: #ef4444; color: white; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <h1>🦷 Smile Dental Clinic</h1>
+  <div class="sub">Koregaon Park, Pune · AI receptionist</div>
+  <div class="avatar" id="avatar">👩‍⚕️</div>
+  <div id="state">Ready to call</div>
+  <div id="log"></div>
+  <button id="call">📞 Call the clinic</button>
+</div>
+<script>
+const { Room, RoomEvent, Track } = LivekitClient;
+let room = null;
+const $ = id => document.getElementById(id);
+const bubbles = {};
+
+function show(id, who, text) {
+  let el = bubbles[id];
+  if (!el) {
+    el = bubbles[id] = document.createElement("div");
+    el.className = "msg " + who;
+    $("log").appendChild(el);
+  }
+  el.textContent = text;
+  $("log").scrollTop = $("log").scrollHeight;
+}
+
+async function startCall() {
+  const res = await fetch("/token?room=call-" + Date.now());
+  const { token, url } = await res.json();
+  room = new Room();
+  room.on(RoomEvent.TrackSubscribed, track => {
+    if (track.kind === Track.Kind.Audio) document.body.appendChild(track.attach());
+  });
+  room.on(RoomEvent.ActiveSpeakersChanged, speakers => {
+    const agentTalking = speakers.some(p => p.identity.startsWith("agent"));
+    $("avatar").classList.toggle("speaking", agentTalking);
+  });
+  room.on(RoomEvent.ParticipantAttributesChanged, (changed, p) => {
+    if (changed["lk.agent.state"]) $("state").textContent = "Priya is " + changed["lk.agent.state"];
+  });
+  room.registerTextStreamHandler("lk.transcription", async (reader, info) => {
+    const who = info.identity.startsWith("agent") ? "agent" : "user";
+    const id = reader.info.attributes["lk.segment_id"] || reader.info.id;
+    let text = "";
+    for await (const chunk of reader) { text += chunk; show(id, who, text); }
+  });
+  await room.connect(url, token);
+  await room.localParticipant.setMicrophoneEnabled(true);
+  $("state").textContent = "Connected";
+  $("call").textContent = "Hang up"; $("call").classList.add("on");
+}
+
+async function endCall() {
+  await room.disconnect(); room = null;
+  $("state").textContent = "Call ended";
+  $("call").textContent = "📞 Call the clinic"; $("call").classList.remove("on");
+}
+
+$("call").onclick = () => (room ? endCall() : startCall());
+</script>
+</body>
+</html>

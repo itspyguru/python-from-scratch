@@ -10,6 +10,7 @@ Projects built from an empty file in Python, one folder per [itsPyguru](https://
 | [telegram-ai-bot](telegram-ai-bot) | Telegram AI assistant: python-telegram-bot + Gemini via OpenRouter, per-chat memory, photo questions, private to you |
 | [banking-ai](banking-ai) | Banking app (FastAPI, SQLite, JWT, ledger, Streamlit dashboard) + a PydanticAI assistant with human-approved transfers, hooks and an MCP server |
 | [research-agent](research-agent) | Perplexity-style deep research agent: planner + parallel researchers + fact-checking verifier + cited writer (PydanticAI), FastAPI SSE, Streamlit UI, PDF export, MCP server, Docker |
+| [voice-telecaller](voice-telecaller) | Voice AI receptionist that talks on calls: LiveKit Agents, local speech-to-text (faster-whisper) and voice (Piper), tools for slots/booking/human handoff, FastAPI + SQLite CRM, Streamlit dashboard, headless test caller |
 | [pdf-chat-short](pdf-chat-short) | Chat with any PDF in 16 lines: Streamlit + Gemini via OpenRouter + pypdf (Short) |
 
 These are teaching builds, not production replacements.
