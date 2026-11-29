@@ -1,0 +1,10 @@
+pydantic-ai-slim[openrouter,mcp]==2.77.0
+ddgs==9.16.1
+trafilatura==2.4.0
+httpx==0.29.0
+fastapi==0.165.0
+uvicorn==0.55.0
+sse-starlette==3.7.1
+streamlit==1.67.0
+python-dotenv==1.2.4
+markdown-pdf==1.14
