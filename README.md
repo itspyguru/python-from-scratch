@@ -9,6 +9,7 @@ Projects built from an empty file in Python, one folder per [itsPyguru](https://
 | [pdf-chat](pdf-chat) | AI PDF chat app: LangChain RAG over FAISS, Gemini via OpenRouter, Streamlit chat with page sources |
 | [telegram-ai-bot](telegram-ai-bot) | Telegram AI assistant: python-telegram-bot + Gemini via OpenRouter, per-chat memory, photo questions, private to you |
 | [banking-ai](banking-ai) | Banking app (FastAPI, SQLite, JWT, ledger, Streamlit dashboard) + a PydanticAI assistant with human-approved transfers, hooks and an MCP server |
+| [research-agent](research-agent) | Perplexity-style deep research agent: planner + parallel researchers + fact-checking verifier + cited writer (PydanticAI), FastAPI SSE, Streamlit UI, PDF export, MCP server, Docker |
 | [pdf-chat-short](pdf-chat-short) | Chat with any PDF in 16 lines: Streamlit + Gemini via OpenRouter + pypdf (Short) |
 
 These are teaching builds, not production replacements.
