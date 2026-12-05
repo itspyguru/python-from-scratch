@@ -1,0 +1,7 @@
+{
+  "servers": {
+    "kirana-ops": {
+      "run": ["python", "mcp/kirana_ops.py"]
+    }
+  }
+}

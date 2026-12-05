@@ -1,0 +1,7 @@
+pydantic-ai-slim[openrouter,mcp]==2.77.0
+python-dotenv==1.2.4
+pytest==9.1.0
+rich==14.2.0
+prompt_toolkit==3.0.52
+pexpect==4.9.0  # filming only (record/)
+pyte==0.8.2     # filming only (record/)

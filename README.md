@@ -12,6 +12,7 @@ Projects built from an empty file in Python, one folder per [itsPyguru](https://
 | [research-agent](research-agent) | Perplexity-style deep research agent: planner + parallel researchers + fact-checking verifier + cited writer (PydanticAI), FastAPI SSE, Streamlit UI, PDF export, MCP server, Docker |
 | [voice-telecaller](voice-telecaller) | Voice AI receptionist that talks on calls: LiveKit Agents, local speech-to-text (faster-whisper) and voice (Piper), tools for slots/booking/human handoff, FastAPI + SQLite CRM, Streamlit dashboard, headless test caller |
 | [sql-analyst](sql-analyst) | DataChai, an AI data analyst: text-to-SQL with a read-only database and a sqlglot guard, PydanticAI tools + self-correction, parallel "why" investigations, evals, Excel/CSV via DuckDB, FastAPI SSE, Streamlit UI, MCP server, Docker |
+| [coding-agent](coding-agent) | Kaarigar, a Claude Code-style AI coding agent in the terminal: PydanticAI tools, diffs with approvals, /undo, a Docker sandbox and a command guard, parallel helper sub-agents with live token/cost metrics, slash commands, skills and MCP (local + DeepWiki/Context7), Rich + prompt_toolkit UI |
 | [pdf-chat-short](pdf-chat-short) | Chat with any PDF in 16 lines: Streamlit + Gemini via OpenRouter + pypdf (Short) |
 | [sketch-to-site](sketch-to-site) | Sketch to website: a photo of a hand-drawn page → an animated HTML page with a vision LLM, in 24 lines (Short) |
 

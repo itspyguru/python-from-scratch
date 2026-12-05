@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "deepwiki": {
+      "url": "https://mcp.deepwiki.com/mcp",
+      "ask": false
+    },
+    "context7": {
+      "url": "https://mcp.context7.com/mcp",
+      "ask": false
+    }
+  }
+}
