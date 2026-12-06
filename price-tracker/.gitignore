@@ -1,0 +1,5 @@
+.env
+prices.db
+chart.png
+venv/
+__pycache__/
