@@ -17,6 +17,7 @@ Projects built from an empty file in Python, one folder per [itsPyguru](https://
 | [price-tracker](price-tracker) | Game price tracker: compare Steam (India), GOG and CheapShark stores, ₹ conversion, SQLite history, Telegram price-drop alerts, matplotlib chart, cron |
 | [file-organizer](file-organizer) | Automatic file organizer: sort Downloads by type and month, dry run first, safe name clashes, undo log, live mode with watchdog |
 | [jev-plays-game](jev-plays-game) | Jev plays a game: an AI plays our own Flappy-style pygame game (Gap Flyer) about 10 times a second, with threads and the latency fix (ask about where the bird will be, drop stale answers) |
+| [jev-browser-agent](jev-browser-agent) | Browser agent with Jev + Playwright: type a command, a real Chromium window clicks, types and searches; asks you when Jev is unsure or a button looks risky (demo shop checkout) |
 | [opusclip](opusclip) | Build your own OpusClip: long video → 9:16 Shorts. faster-whisper word timestamps, an LLM picks the best moments (Pydantic-checked JSON), ffmpeg cuts with word-by-word captions |
 | [pdf-chat-short](pdf-chat-short) | Chat with any PDF in 16 lines: Streamlit + Gemini via OpenRouter + pypdf (Short) |
 | [sketch-to-site](sketch-to-site) | Sketch to website: a photo of a hand-drawn page → an animated HTML page with a vision LLM, in 24 lines (Short) |
