@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sticker Studio</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+
+  <header class="top">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 0-8 8c0-4.4 3.6-8 8-8z" class="face"/><path d="M20 12c-4.4 0-8 3.6-8 8 3.3 0 8-4.7 8-8z" class="fold"/><circle cx="9.3" cy="9.6" r="1.1" class="eye"/><circle cx="14" cy="9.6" r="1.1" class="eye"/><path d="M8.6 13.2c.8.9 1.7 1.3 2.7 1.3" class="smile"/></svg>
+    </div>
+    <div>
+      <h1>Sticker Studio</h1>
+      <p class="sub">Type an idea. Get a sticker in seconds.</p>
+    </div>
+  </header>
+
+  <!-- 1. prompt -->
+  <section class="card compose">
+    <label class="label" for="prompt">Your sticker</label>
+    <textarea id="prompt" rows="2" maxlength="300" placeholder="a chai cup with tiny legs, waving hello"></textarea>
+    <div class="chips" id="styles" role="radiogroup" aria-label="Style">
+      <button class="chip on" data-style="cartoon" role="radio" aria-checked="true"><span class="sw sw-cartoon"></span>Cartoon</button>
+      <button class="chip" data-style="3d" role="radio"><span class="sw sw-3d"></span>3D</button>
+      <button class="chip" data-style="pixel" role="radio"><span class="sw sw-pixel"></span>Pixel</button>
+      <button class="chip" data-style="anime" role="radio"><span class="sw sw-anime"></span>Anime</button>
+      <button class="chip" data-style="doodle" role="radio"><span class="sw sw-doodle"></span>Doodle</button>
+    </div>
+    <div class="ideas">
+      <span>Try</span>
+      <button class="idea">a sleepy panda coder</button>
+      <button class="idea">a samosa with sunglasses</button>
+      <button class="idea">a rocket made of mangoes</button>
+    </div>
+  </section>
+
+  <!-- 2. stage: empty / drawing / result -->
+  <section class="card stage" id="stage" data-state="empty">
+    <div class="canvas checker">
+      <div class="empty">
+        <div class="ghost"></div>
+        <p>Your sticker shows up here,<br>cut out with a white border.</p>
+      </div>
+      <div class="drawing">
+        <div class="shimmer"></div>
+        <ol class="steps">
+          <li data-step="0">Drawing your idea</li>
+          <li data-step="1">Cutting out the background</li>
+          <li data-step="2">Adding the white border</li>
+        </ol>
+      </div>
+      <img class="result" id="result" alt="">
+    </div>
+    <div class="stage-foot">
+      <span id="meta" class="meta"></span>
+      <button class="text-btn" id="again" hidden>Try again</button>
+    </div>
+  </section>
+
+  <!-- 3. collection -->
+  <section class="collection" id="collection" hidden>
+    <div class="row-head">
+      <h2>Your stickers <span id="count" class="pill"></span></h2>
+      <button class="text-btn" id="selectBtn">Select</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <button class="fallback-main" id="fallbackMain" hidden>Generate sticker</button>
+</main>
+
+<!-- sheets -->
+<div class="scrim" id="scrim"></div>
+
+<section class="sheet" id="detailSheet" aria-modal="true" role="dialog">
+  <div class="grab"></div>
+  <div class="detail-art checker"><img id="detailImg" alt=""></div>
+  <p class="detail-prompt" id="detailPrompt"></p>
+  <div class="actions">
+    <button class="action" id="saveOne">
+      <svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
+      <span>Save image</span>
+    </button>
+    <button class="action" id="toThumb">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4-2.5z"/></svg>
+      <span>Make a thumbnail</span>
+    </button>
+  </div>
+  <div class="thumb-form" id="thumbForm" hidden>
+    <label class="label">Scene</label>
+    <div class="chips wrap" id="scenes">
+      <button class="chip on" data-scene="a warm Diwali night street with glowing diyas and bokeh lights">🪔 Diwali night</button>
+      <button class="chip" data-scene="a neon cyberpunk city at night, purple and teal glow">🌃 Neon city</button>
+      <button class="chip" data-scene="Himalayan mountains at sunrise, golden light, soft mist">🏔️ Mountain sunrise</button>
+      <button class="chip" data-scene="a clean bright studio with a soft yellow gradient">✨ Clean studio</button>
+    </div>
+    <label class="label" for="thumbTitle">Title on the thumbnail</label>
+    <input id="thumbTitle" maxlength="40" placeholder="CHAI TIME">
+    <div class="thumb-out" id="thumbOut" hidden><img id="thumbImg" alt=""></div>
+  </div>
+</section>
+
+<section class="sheet" id="exportSheet" aria-modal="true" role="dialog">
+  <div class="grab"></div>
+  <h3 id="exportTitle">Export stickers</h3>
+  <div class="strip" id="exportStrip"></div>
+  <label class="label" for="packName">Pack name</label>
+  <input id="packName" maxlength="64" placeholder="My chai stickers">
+  <button class="option" id="toTelegram">
+    <span class="opt-icon tg"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg></span>
+    <span class="opt-text"><b>Add to Telegram</b><small>A real sticker pack in your Telegram, one tap</small></span>
+    <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+  <button class="option" id="toWhatsApp">
+    <span class="opt-icon wa"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg></span>
+    <span class="opt-text"><b>Save for WhatsApp</b><small>512 × 512 WebP files under 100 KB, plus a tray icon</small></span>
+    <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+  <p class="hint">In WhatsApp: open stickers, tap <b>Create</b>, pick a saved sticker.</p>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

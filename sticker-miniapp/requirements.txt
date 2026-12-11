@@ -1,0 +1,6 @@
+fastapi==0.167.0
+uvicorn==0.56.0
+httpx==0.28.1
+pillow==13.0.0
+python-dotenv==1.2.4
+python-telegram-bot==22.8
