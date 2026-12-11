@@ -1,0 +1,5 @@
+venv/
+.env
+runs/
+frames/
+__pycache__/

@@ -19,6 +19,7 @@ Projects built from an empty file in Python, one folder per [itsPyguru](https://
 | [jev-plays-game](jev-plays-game) | Jev plays a game: an AI plays our own Flappy-style pygame game (Gap Flyer) about 10 times a second, with threads and the latency fix (ask about where the bird will be, drop stale answers) |
 | [jev-browser-agent](jev-browser-agent) | Browser agent with Jev + Playwright: type a command, a real Chromium window clicks, types and searches; asks you when Jev is unsure or a button looks risky (demo shop checkout) |
 | [agentic-rag](agentic-rag) | Production agentic RAG over arXiv papers (7-part course): Docker Compose, FastAPI, Postgres, an Airflow pipeline, OpenSearch BM25 + vector + RRF hybrid search, cited answers, Redis cache, Langfuse tracing, a LangGraph agent (guardrail, grade, rewrite) and a Gradio chat UI |
+| [jev-snake-bfs](jev-snake-bfs) | Jev vs a 40-line BFS bot at Snake: pygame Snake, BFS explained from zero (queue, visited, parent arrows, shortest path), a live race with a scoreboard, and the tail check that stops BFS trapping itself |
 | [opusclip](opusclip) | Build your own OpusClip: long video → 9:16 Shorts. faster-whisper word timestamps, an LLM picks the best moments (Pydantic-checked JSON), ffmpeg cuts with word-by-word captions |
 | [pdf-chat-short](pdf-chat-short) | Chat with any PDF in 16 lines: Streamlit + Gemini via OpenRouter + pypdf (Short) |
 | [sketch-to-site](sketch-to-site) | Sketch to website: a photo of a hand-drawn page → an animated HTML page with a vision LLM, in 24 lines (Short) |
