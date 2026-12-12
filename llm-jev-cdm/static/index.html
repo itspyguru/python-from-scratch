@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triage · LLM vs Jev vs CDM</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark"><span></span><span></span><span></span></div>
+    <div>
+      <h1>Triage</h1>
+      <p>One support inbox, three ways to read it</p>
+    </div>
+  </div>
+  <div class="legend">
+    <span class="tag llm">LLM <em>writes text</em></span>
+    <span class="tag jev">Jev <em>picks answers</em></span>
+    <span class="tag cdm">CDM <em>fills a form</em></span>
+  </div>
+  <div class="actions">
+    <button id="runOne" class="btn">Run this complaint</button>
+    <button id="raceAll" class="btn primary">Race all 50</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="inbox">
+    <div class="inbox-head">
+      <h2>Inbox</h2>
+      <span id="inboxCount" class="count">50</span>
+    </div>
+    <ul id="list"></ul>
+  </aside>
+
+  <section class="stage">
+    <article class="complaint" id="complaint">
+      <div class="who">
+        <div class="avatar" id="cAvatar">P</div>
+        <div>
+          <div class="name" id="cName">Priya Nair</div>
+          <div class="meta" id="cMeta">Complaint #1 · via email</div>
+        </div>
+      </div>
+      <p class="text" id="cText"></p>
+      <div class="key" id="cKey"></div>
+    </article>
+
+    <div class="engines" id="engines"></div>
+
+    <section class="board">
+      <div class="board-head">
+        <h2>Scoreboard</h2>
+        <span class="hint" id="boardHint">Correct answers, typical speed and cost, over the complaints run so far</span>
+      </div>
+      <div class="board-grid" id="board"></div>
+    </section>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
